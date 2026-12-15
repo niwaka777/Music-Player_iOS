@@ -95,19 +95,26 @@ tb.onclick=async()=>{
   if(!isApp){
     const fs=window._rawFiles||[];if(!fs.length)return alert('先に「＋ 追加」で曲を選んでください');
     tb.textContent='変換中...';
-    const arr=await Promise.all(fs.map(async f=>({n:f.name,t:f.type||'audio/mpeg',d:await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(f)})})));
-    await navigator.clipboard.writeText('MUSIC_DATA:'+JSON.stringify(arr));
-    tb.textContent='コピー完了';setTimeout(()=>tb.textContent='転送',2000);
+    try{
+      const arr=await Promise.all(fs.map(async f=>({n:f.name,t:f.type||'audio/mpeg',d:await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(f)})})));
+      const str='MUSIC_DATA:'+JSON.stringify(arr);
+      await navigator.clipboard.writeText(str);
+      alert(fs.length+'曲コピー完了（文字数:'+str.length+'）');
+      tb.textContent='コピー完了';setTimeout(()=>tb.textContent='転送',2000);
+    }catch(e){alert('転送エラー: '+e.message);tb.textContent='転送'}
   }else{
     try{
       const txt=await navigator.clipboard.readText();
-      if(!txt.startsWith('MUSIC_DATA:'))return alert('先にChromeで曲を選んで「転送」を押してください');
+      if(!txt||!txt.startsWith('MUSIC_DATA:'))return alert('データなし（先頭: '+(txt||'空').slice(0,15)+'）');
       tb.textContent='受信中...';
       const arr=JSON.parse(txt.slice(11)),fs=[];
       for(const x of arr){const bin=atob(x.d.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);fs.push(new File([u8],x.n,{type:x.t}))}
+      const before=tr.length;
       await $('f').onchange({target:{files:fs}});
+      const added=tr.length-before;
+      alert(arr.length+'曲受信 → 新規追加:'+added+'曲');
       tb.textContent='保存完了';setTimeout(()=>tb.textContent='受信',2000);
-    }catch(e){alert('エラー: '+e.message)}
+    }catch(e){alert('受信エラー: '+e.message);tb.textContent='受信'}
   }
 };
 if(isApp)dbAll().then(s=>{if(!s.length)return;const seen=new Set(),fs=[];s.forEach(x=>{const f=x.f.f||x.f,k=f.name+'_'+f.size;if(seen.has(k))return;seen.add(k);f._id=x.id;if(x.f.m)f._m=x.f.m;fs.push(f)});$('f').onchange({init:1,target:{files:fs}})});
