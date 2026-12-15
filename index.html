@@ -48,7 +48,7 @@ input[type=range]{width:100%;accent-color:#fff}
 <body>
 <div id="bg"></div>
 <div class="w">
-<div class="t"><span id="st" style="color:#98989d;font-size:13px">未選択：0曲</span><div style="display:flex;align-items:center;gap:6px"><button class="add" style="background:#3a3a3c" onclick="if(!navigator.onLine)return alert('オフラインです');Promise.all([caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))),navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister())))]).then(()=>location.href=location.pathname+'?t='+Date.now())">更新</button><button class="add" id="trb" style="background:#3a3a3c"></button><label class="add" id="adb">＋ 追加<input type="file" id="f" multiple></label></div></div>
+<div class="t"><span id="st" style="color:#98989d;font-size:13px">未選択：0曲</span><div style="display:flex;align-items:center;gap:6px"><button class="add" style="background:#3a3a3c" onclick="if(!navigator.onLine)return alert('オフラインです');Promise.all([caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))),navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister())))]).then(()=>location.reload(true))">更新</button><button class="add" id="trb" style="background:#3a3a3c"></button><label class="add" id="adb">＋ 追加<input type="file" id="f" multiple></label></div></div>
 <div id="v1">
 <div class="art p" id="art"><img id="im"><span id="no">🎵</span></div>
 <div class="ti" id="ti">未選択</div>
@@ -90,7 +90,7 @@ const dbP=new Promise(r=>{const q=indexedDB.open('M',1);q.onupgradeneeded=e=>e.t
 const dbAdd=async f=>{const d=await dbP;return new Promise(r=>{const q=d.transaction('s','readwrite').objectStore('s').add(f);q.onsuccess=e=>r(e.target.result)})};
 const dbAll=async()=>{const d=await dbP;return new Promise(r=>{const t=d.transaction('s','readonly').objectStore('s'),k=t.getAllKeys(),v=t.getAll();k.onsuccess=()=>v.onsuccess=()=>r(k.result.map((id,i)=>({id,f:v.result[i]})))})};
 const origOn=$('f').onchange;
-$('f').onchange=async e=>{const dbEx=isApp?(await dbAll()).map(x=>{const f=x.f.f||x.f;return f.name+'_'+f.size}):[],ex=new Set([...tr.map(x=>x.k),...dbEx]),fs=[];for(const f of e.target.files){const k=f.name+'_'+f.size;if(!ex.has(k)){ex.add(k);fs.push(f)}}if(!fs.length)return;window._rawFiles=(window._rawFiles||[]).filter(x=>!fs.some(f=>f.name+'_'+f.size===x.name+'_'+x.size)).concat(fs);if(isApp&&!e.init)for(const f of fs){const m=await pr(f);f._m={t:m.t,ar:m.ar,al:m.al,ib:m.ib};await dbAdd({f,m:f._m})}const dt=new DataTransfer();fs.forEach(f=>dt.items.add(f));origOn({target:{files:dt.files}})};
+$('f').onchange=async e=>{const dbEx=isApp?(await dbAll()).map(x=>{const f=x.f.f||x.f;return f.name+'_'+f.size}):[],ex=new Set([...tr.map(x=>x.k),...dbEx]),fs=[];for(const f of Array.from(e.target.files||[])){const k=f.name+'_'+f.size;if(!ex.has(k)){ex.add(k);fs.push(f)}}if(!fs.length)return;window._rawFiles=(window._rawFiles||[]).filter(x=>!fs.some(f=>f.name+'_'+f.size===x.name+'_'+x.size)).concat(fs);if(isApp&&!e.init)for(const f of fs){const m=await pr(f);f._m={t:m.t,ar:m.ar,al:m.al,ib:m.ib};await dbAdd({f,m:f._m})}origOn({target:{files:fs}})};
 tb.onclick=async()=>{
   if(!isApp){
     const fs=window._rawFiles||[];if(!fs.length)return alert('先に「＋ 追加」で曲を選んでください');
@@ -103,14 +103,14 @@ tb.onclick=async()=>{
       const txt=await navigator.clipboard.readText();
       if(!txt.startsWith('MUSIC_DATA:'))return alert('先にChromeで曲を選んで「転送」を押してください');
       tb.textContent='受信中...';
-      const arr=JSON.parse(txt.slice(11));const dt=new DataTransfer();
-      for(const x of arr){const res=await fetch(x.d);const b=await res.blob();dt.items.add(new File([b],x.n,{type:x.t}))}
-      $('f').onchange({target:{files:dt.files}});
+      const arr=JSON.parse(txt.slice(11)),fs=[];
+      for(const x of arr){const res=await fetch(x.d);const b=await res.blob();fs.push(new File([b],x.n,{type:x.t}))}
+      await $('f').onchange({target:{files:fs}});
       tb.textContent='保存完了';setTimeout(()=>tb.textContent='受信',2000);
     }catch(e){alert('ペーストの許可を押してください')}
   }
 };
-if(isApp)dbAll().then(s=>{if(!s.length)return;const seen=new Set(),dt=new DataTransfer();s.forEach(x=>{const f=x.f.f||x.f,k=f.name+'_'+f.size;if(seen.has(k))return;seen.add(k);f._id=x.id;if(x.f.m)f._m=x.f.m;dt.items.add(f)});$('f').onchange({init:1,target:{files:dt.files}})});
+if(isApp)dbAll().then(s=>{if(!s.length)return;const seen=new Set(),fs=[];s.forEach(x=>{const f=x.f.f||x.f,k=f.name+'_'+f.size;if(seen.has(k))return;seen.add(k);f._id=x.id;if(x.f.m)f._m=x.f.m;fs.push(f)});$('f').onchange({init:1,target:{files:fs}})});
 (()=>{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,180);g.addColorStop(0,'#ff4f68');g.addColorStop(1,'#fa2d48');x.fillStyle=g;x.fillRect(0,0,180,180);x.fillStyle='#fff';x.fill(new Path2D('M68 48l62-11v76c0 11.5-9.5 20-21 20s-21-8.5-21-20 9.5-20 21-20c4.5 0 8.7 1.3 12 3.6V57l-44 7.8V122c0 11.5-9.5 20-21 20s-21-8.5-21-20 9.5-20 21-20c4.5 0 8.7 1.3 12 3.6V48z'));$('ic').href=c.toDataURL('image/png')})();
 $('nv1').onclick=()=>go(0);$('nv2').onclick=()=>go(1);
 $('tb1').onclick=()=>{tab=0;sa='';$('tb1').classList.add('on');$('tb2').classList.remove('on');rn()};$('tb2').onclick=()=>{tab=1;sa='';$('tb2').classList.add('on');$('tb1').classList.remove('on');rn()};
