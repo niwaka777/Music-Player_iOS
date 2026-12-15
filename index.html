@@ -99,6 +99,7 @@ tb.onclick=async()=>{
   }
 };
 if(isApp)dbAll().then(s=>{if(!s.length)return;const dt=new DataTransfer();s.forEach(x=>dt.items.add(x.f));$('f').onchange({init:1,target:{files:dt.files}})});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
