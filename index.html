@@ -53,15 +53,15 @@ input[type=range]{width:100%;accent-color:#fff}
 <div class="tm"><span id="c">0:00</span><span id="r">-0:00</span></div>
 <div class="ct"><button class="b s" id="rw">↺15s</button><button class="b sk" id="pv">⏮</button><button class="b pl" id="pl">▶</button><button class="b sk" id="nx">⏭</button><button class="b s" id="fw">15s↻</button></div>
 <div class="sb"><button id="sh">🔀 シャッフル</button><button id="rp">🔁 OFF</button><button id="sp">1.0x</button></div>
-<input id="q" placeholder="🔍 曲名・アーティストを検索">
+<input id="q" placeholder="曲名・アーティストを検索">
 <ul class="ls" id="ls"></ul>
 </div>
 <audio id="a" playsinline></audio>
 <script>
 const $=i=>document.getElementById(i),a=$('a'),ms=navigator.mediaSession;let tr=[],ix=-1,sh=0,rp=0,si=0,sp=[1,1.25,1.5,2,.75];
 const dc=u=>{try{return new TextDecoder(u[0]===1?'utf-16':u[0]===2?'utf-16be':u[0]===3?'utf-8':'shift-jis').decode(u.slice(1)).replace(/\u0000/g,'')}catch(e){return''}};
-async function pr(f){const r={t:f.name.replace(/\.[^/.]+$/,''),ar:'',al:'',img:null};try{const b=new Uint8Array(await f.slice(0,1500000).arrayBuffer()),v=new DataView(b.buffer),td=new TextDecoder();if(b[0]===73&&b[1]===68&&b[2]===51){for(let p=10;p<b.length-10;){const id=String.fromCharCode(...b.slice(p,p+4));if(!/^[A-Z0-9]{4}$/.test(id))break;const fs=b[3]===4?((b[p+4]&127)<<21)|((b[p+5]&127)<<14)|((b[p+6]&127)<<7)|(b[p+7]&127):v.getUint32(p+4);if(fs<=0||p+10+fs>b.length)break;const c=b.slice(p+10,p+10+fs);if(id==='TIT2')r.t=dc(c)||r.t;if(id==='TPE1')r.ar=dc(c);if(id==='TALB')r.al=dc(c);p+=10+fs}}else{for(let i=0;i<b.length-24;i++){const k=String.fromCharCode(...b.slice(i,i+4)),ds=v.getUint32(i+4);if((k==='©nam'||k==='©ART'||k==='©alb')&&ds>16&&i+4+ds<=b.length){const tx=td.decode(b.slice(i+20,i+4+ds)).replace(/\u0000/g,'');if(k==='©nam')r.t=tx||r.t;if(k==='©ART')r.ar=tx;if(k==='©alb')r.al=tx}}}for(const[s0,s1,s2,tp,ed]of[[255,216,255,'image/jpeg',[255,217]],[137,80,78,'image/png',[73,69,78,68,174,66,96,130]]]){for(let i=0;i<b.length-10;i++)if(b[i]===s0&&b[i+1]===s1&&b[i+2]===s2)for(let j=i+100;j<b.length-ed.length;j++)if(ed.every((x,k)=>b[j+k]===x)){r.img=URL.createObjectURL(new Blob([b.slice(i,j+ed.length)],{type:tp}));return r}}}catch(e){}return r}
-$('f').onchange=e=>{const l=Array.from(e.target.files).filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|wav|aac|ogg|flac|mp4)$/i.test(f.name));if(!l.length)return;const st=tr.length;l.forEach(f=>{const t={u:URL.createObjectURL(f),t:f.name.replace(/\.[^/.]+$/,''),ar:'',al:'',img:null};tr.push(t);pr(f).then(r=>{Object.assign(t,r);rn();if(tr[ix]===t)shw(t)})});rn();if(ix===-1)ld(st);e.target.value=''};
+async function pr(f){const r={t:f.name.replace(/\.[^/.]+$/,''),ar:'',al:'',img:null};try{const b=new Uint8Array(await f.arrayBuffer()),v=new DataView(b.buffer),td=new TextDecoder();if(b[0]===73&&b[1]===68&&b[2]===51){const vr=b[3],us=(b[5]&128)!==0,ts=((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127);let d=b.slice(10,10+ts);if(us){const cl=[];for(let i=0;i<d.length;i++){cl.push(d[i]);if(d[i]===255&&d[i+1]===0)i++}d=new Uint8Array(cl)}const tv=new DataView(d.buffer);for(let p=0;p<d.length-10;){const id=String.fromCharCode(...d.slice(p,p+4));if(!/^[A-Z0-9]{4}$/.test(id))break;const fs=vr===4?((d[p+4]&127)<<21)|((d[p+5]&127)<<14)|((d[p+6]&127)<<7)|(d[p+7]&127):tv.getUint32(p+4);if(fs<=0||p+10+fs>d.length)break;const c=d.slice(p+10,p+10+fs);if(id==='TIT2')r.t=dc(c)||r.t;if(id==='TPE1')r.ar=dc(c);if(id==='TALB')r.al=dc(c);if(id==='APIC'&&!r.img){let x=1;while(x<c.length&&c[x]!==0)x++;x+=2;if(c[0]===1||c[0]===2){while(x<c.length-1&&!(c[x]===0&&c[x+1]===0))x+=2;x+=2}else{while(x<c.length&&c[x]!==0)x++;x+=1}const ib=c.slice(x);r.img=URL.createObjectURL(new Blob([ib],{type:ib[0]===137&&ib[1]===80?'image/png':'image/jpeg'}))}p+=10+fs}}else{for(let i=0;i<b.length-24;i++){const ds=v.getUint32(i);if(ds<16||i+ds>b.length)continue;const k=String.fromCharCode(...b.slice(i+4,i+8));if(k==='©nam'||k==='©ART'||k==='©alb'){const tx=td.decode(b.slice(i+24,i+ds)).replace(/\u0000/g,'');if(k==='©nam')r.t=tx||r.t;if(k==='©ART')r.ar=tx;if(k==='©alb')r.al=tx}else if(k==='covr'&&!r.img){const sz=v.getUint32(i+8);if(i+8+sz<=b.length){const ib=b.slice(i+24,i+8+sz);r.img=URL.createObjectURL(new Blob([ib],{type:ib[0]===137&&ib[1]===80?'image/png':'image/jpeg'}))}}}}}catch(e){}return r}
+$('f').onchange=e=>{const l=Array.from(e.target.files).filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|wav|aac|ogg|flac|mp4)$/i.test(f.name));if(!l.length)return;const st=tr.length;l.forEach(f=>{const t={k:f.name+'_'+f.size,u:URL.createObjectURL(f),t:f.name.replace(/\.[^/.]+$/,''),ar:'',al:'',img:null};tr.push(t);pr(f).then(r=>{Object.assign(t,r);rn();if(tr[ix]===t)shw(t)})});rn();if(ix===-1)ld(st);e.target.value=''};
 function dl(i){dbP.then(d=>{const t=d.transaction('s','readwrite').objectStore('s');t.getAllKeys().onsuccess=e=>{if(e.target.result[i])t.delete(e.target.result[i])}});tr.splice(i,1);if(!tr.length){ix=-1;ps();a.src='';$('ti').textContent='未選択';$('ar').textContent='';$('im').style.display='none';$('no').style.display='block';$('bg').style.backgroundImage='none'}else if(ix===i){ld(Math.min(i,tr.length-1));py()}else if(ix>i)ix--;rn()}
 const rn=()=>{$('ls').innerHTML=tr.map((t,i)=>(!$('q').value.toLowerCase()||t.t.toLowerCase().includes($('q').value.toLowerCase())||t.ar.toLowerCase().includes($('q').value.toLowerCase())||t.al.toLowerCase().includes($('q').value.toLowerCase()))?`<li class="it ${i===ix?'on':''}"><div class="inf" onclick="ld(${i});py()"><div class="i1">${i===ix?'▶ ':''}${t.t}</div><div class="i2">${t.ar||'Local Audio'}${t.al?' - '+t.al:''}</div></div><button class="dl" onclick="dl(${i})">×</button></li>`:'').join('')};$('q').oninput=rn;
 function ld(i){if(i<0||i>=tr.length)return;ix=i;a.src=tr[ix].u;a.playbackRate=sp[si];shw(tr[ix]);rn()}
@@ -71,34 +71,34 @@ $('pl').onclick=()=>a.paused?py():ps();$('rw').onclick=()=>{a.currentTime=Math.m
 function nx(){if(!tr.length)return;if(sh&&tr.length>1){let n;do{n=Math.floor(Math.random()*tr.length)}while(n===ix);ld(n)}else{if(ix+1>=tr.length){if(rp===1)ld(0);else{ps();a.currentTime=0;return}}else ld(ix+1)}py()}$('nx').onclick=nx;a.onended=()=>rp===2?(a.currentTime=0,py()):nx();
 const fm=s=>isNaN(s)?'0:00':`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;a.ontimeupdate=()=>{if(!a.duration)return;$('sk').value=(a.currentTime/a.duration)*100;$('c').textContent=fm(a.currentTime);$('r').textContent='-'+fm(a.duration-a.currentTime)};a.onloadedmetadata=up;$('sk').oninput=()=>{if(a.duration){a.currentTime=($('sk').value/100)*a.duration;up()}};
 $('sh').onclick=()=>{sh=!sh;$('sh').classList.toggle('on',sh)};$('rp').onclick=()=>{rp=(rp+1)%3;$('rp').textContent=['🔁 OFF','🔁 全曲','🔂 1曲'][rp];$('rp').classList.toggle('on',rp>0)};$('sp').onclick=()=>{si=(si+1)%sp.length;a.playbackRate=sp[si];$('sp').textContent=`${sp[si]}x`;$('sp').classList.toggle('on',sp[si]!==1);up()};
-if(ms){ms.setActionHandler('play',py);ms.setActionHandler('pause',ps);ms.setActionHandler('previoustrack',()=>$('pv').click());ms.setActionHandler('nexttrack',nx);try{ms.setActionHandler('seekto',d=>{a.currentTime=d.seekTime;up()})}catch(e){}}
+if(ms){ms.setActionHandler('play',py);ms.setActionHandler('pause',ps);ms.setActionHandler('previoustrack',()=>$('pv').click());ms.setActionHandler('nexttrack',nx);try{ms.setActionHandler('seekbackward',null);ms.setActionHandler('seekforward',null);ms.setActionHandler('seekto',d=>{a.currentTime=d.seekTime;up()})}catch(e){}}
 const isApp=window.navigator.standalone||matchMedia('(display-mode:standalone)').matches;
-const tb=$('trb');tb.textContent=isApp?'📥 受信':'📤 転送';if(isApp)$('adb').style.display='none';
+const tb=$('trb');tb.textContent=isApp?'受信':'転送';if(isApp)$('adb').style.display='none';
 const dbP=new Promise(r=>{const q=indexedDB.open('M',1);q.onupgradeneeded=e=>e.target.result.createObjectStore('s',{keyPath:'id',autoIncrement:true});q.onsuccess=e=>r(e.target.result)});
 const dbAdd=async f=>{const d=await dbP;return new Promise(r=>{const q=d.transaction('s','readwrite').objectStore('s').add(f);q.onsuccess=e=>r(e.target.result)})};
 const dbAll=async()=>{const d=await dbP;return new Promise(r=>{const t=d.transaction('s','readonly').objectStore('s'),k=t.getAllKeys(),v=t.getAll();k.onsuccess=()=>v.onsuccess=()=>r(k.result.map((id,i)=>({id,f:v.result[i]})))})};
 const origOn=$('f').onchange;
-$('f').onchange=async e=>{const fs=Array.from(e.target.files);window._rawFiles=(window._rawFiles||[]).concat(fs);if(isApp)for(const f of fs)await dbAdd(f);origOn(e)};
+$('f').onchange=async e=>{const ex=tr.map(x=>x.k),fs=Array.from(e.target.files).filter(f=>!ex.includes(f.name+'_'+f.size));if(!fs.length)return;window._rawFiles=(window._rawFiles||[]).concat(fs);if(isApp&&!e.init)for(const f of fs)await dbAdd(f);const dt=new DataTransfer();fs.forEach(f=>dt.items.add(f));origOn({target:{files:dt.files}})};
 tb.onclick=async()=>{
   if(!isApp){
     const fs=window._rawFiles||[];if(!fs.length)return alert('先に「＋ 追加」で曲を選んでください');
     tb.textContent='変換中...';
     const arr=await Promise.all(fs.map(async f=>({n:f.name,t:f.type||'audio/mpeg',d:await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(f)})})));
     await navigator.clipboard.writeText('MUSIC_DATA:'+JSON.stringify(arr));
-    tb.textContent='✅ コピー完了';setTimeout(()=>tb.textContent='📤 転送',2000);
+    tb.textContent='コピー完了';setTimeout(()=>tb.textContent='転送',2000);
   }else{
     try{
       const txt=await navigator.clipboard.readText();
-      if(!txt.startsWith('MUSIC_DATA:'))return alert('先にChromeで曲を選んで「📤 転送」を押してください');
+      if(!txt.startsWith('MUSIC_DATA:'))return alert('先にChromeで曲を選んで「転送」を押してください');
       tb.textContent='受信中...';
       const arr=JSON.parse(txt.slice(11));const dt=new DataTransfer();
       for(const x of arr){const res=await fetch(x.d);const b=await res.blob();dt.items.add(new File([b],x.n,{type:x.t}))}
-      $('f').files=dt.files;$('f').onchange({target:$('f')});
-      tb.textContent='✅ 保存完了';setTimeout(()=>tb.textContent='📥 受信',2000);
+      $('f').onchange({target:{files:dt.files}});
+      tb.textContent='保存完了';setTimeout(()=>tb.textContent='受信',2000);
     }catch(e){alert('ペーストの許可を押してください')}
   }
 };
-if(isApp)dbAll().then(s=>{if(!s.length)return;const dt=new DataTransfer();s.forEach(x=>dt.items.add(x.f));origOn({target:{files:dt.files}})});
+if(isApp)dbAll().then(s=>{if(!s.length)return;const dt=new DataTransfer();s.forEach(x=>dt.items.add(x.f));$('f').onchange({init:1,target:{files:dt.files}})});
 </script>
 </body>
 </html>
