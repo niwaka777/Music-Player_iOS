@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Music">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231c1c1e'/%3E%3Ctext x='50%25' y='54%25' font-size='90' text-anchor='middle' dominant-baseline='middle'%3E🎵%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="ic">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,sans-serif;background:#1c1c1e;color:#fff;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none}
@@ -100,6 +100,7 @@ tb.onclick=async()=>{
   }
 };
 if(isApp)dbAll().then(s=>{if(!s.length)return;const dt=new DataTransfer();s.forEach(x=>{const f=x.f.f||x.f;if(x.f.m)f._m=x.f.m;dt.items.add(f)});$('f').onchange({init:1,target:{files:dt.files}})});
+(()=>{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,180);g.addColorStop(0,'#ff4f68');g.addColorStop(1,'#fa2d48');x.fillStyle=g;x.fillRect(0,0,180,180);x.fillStyle='#fff';x.fill(new Path2D('M115 42v68.5c-4.2-2.8-9.5-4.5-15-4.5-14.9 0-27 10.3-27 23s12.1 23 27 23 27-10.3 27-23V72h22V42h-34z'));$('ic').href=c.toDataURL('image/png')})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
