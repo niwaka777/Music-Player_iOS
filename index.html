@@ -100,7 +100,7 @@ tb.onclick=async()=>{
   }
 };
 if(isApp)dbAll().then(s=>{if(!s.length)return;const dt=new DataTransfer();s.forEach(x=>{const f=x.f.f||x.f;if(x.f.m)f._m=x.f.m;dt.items.add(f)});$('f').onchange({init:1,target:{files:dt.files}})});
-(()=>{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,180);g.addColorStop(0,'#ff4f68');g.addColorStop(1,'#fa2d48');x.fillStyle=g;x.fillRect(0,0,180,180);x.fillStyle='#fff';x.fill(new Path2D('M115 42v68.5c-4.2-2.8-9.5-4.5-15-4.5-14.9 0-27 10.3-27 23s12.1 23 27 23 27-10.3 27-23V72h22V42h-34z'));$('ic').href=c.toDataURL('image/png')})();
+(()=>{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,180);g.addColorStop(0,'#ff4f68');g.addColorStop(1,'#fa2d48');x.fillStyle=g;x.fillRect(0,0,180,180);x.fillStyle='#fff';x.fill(new Path2D('M68 48l62-11v76c0 11.5-9.5 20-21 20s-21-8.5-21-20 9.5-20 21-20c4.5 0 8.7 1.3 12 3.6V57l-44 7.8V122c0 11.5-9.5 20-21 20s-21-8.5-21-20 9.5-20 21-20c4.5 0 8.7 1.3 12 3.6V48z'));$('ic').href=c.toDataURL('image/png')})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
