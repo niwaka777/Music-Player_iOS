@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" id="ic">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,sans-serif;background:#1c1c1e;color:#fff;padding-top:env(safe-area-inset-top);padding-bottom:calc(62px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;min-height:100vh}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{font-family:-apple-system,sans-serif;background:#1c1c1e;color:#fff;padding-top:env(safe-area-inset-top);padding-bottom:calc(62px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
 #bg{position:fixed;inset:-20px;background-size:cover;background-position:center;filter:blur(45px)brightness(.4);z-index:-1}
 .w{max-width:420px;margin:0 auto;padding:16px 20px}
 .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
@@ -32,7 +32,7 @@ input[type=range]{width:100%;accent-color:#fff}
 .sb button{background:none;border:none;color:#98989d;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px}
 .sb button.on{color:#fa2d48;background:rgba(250,45,72,.15)}
 #q{width:100%;background:#2c2c2e;border:none;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:8px;outline:none}
-.ls{list-style:none;background:#2c2c2e;border-radius:12px;max-height:calc(100vh - 215px);overflow-y:auto}
+.ls{list-style:none;background:#2c2c2e;border-radius:12px;height:calc(100dvh - 220px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
 .it{display:flex;align-items:center;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);gap:8px}
 .it.on{background:rgba(250,45,72,.18)}
 .it.on .i1{color:#fa2d48}
