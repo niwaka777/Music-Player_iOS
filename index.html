@@ -104,10 +104,10 @@ tb.onclick=async()=>{
       if(!txt.startsWith('MUSIC_DATA:'))return alert('先にChromeで曲を選んで「転送」を押してください');
       tb.textContent='受信中...';
       const arr=JSON.parse(txt.slice(11)),fs=[];
-      for(const x of arr){const res=await fetch(x.d);const b=await res.blob();fs.push(new File([b],x.n,{type:x.t}))}
+      for(const x of arr){const bin=atob(x.d.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);fs.push(new File([u8],x.n,{type:x.t}))}
       await $('f').onchange({target:{files:fs}});
       tb.textContent='保存完了';setTimeout(()=>tb.textContent='受信',2000);
-    }catch(e){alert('ペーストの許可を押してください')}
+    }catch(e){alert('エラー: '+e.message)}
   }
 };
 if(isApp)dbAll().then(s=>{if(!s.length)return;const seen=new Set(),fs=[];s.forEach(x=>{const f=x.f.f||x.f,k=f.name+'_'+f.size;if(seen.has(k))return;seen.add(k);f._id=x.id;if(x.f.m)f._m=x.f.m;fs.push(f)});$('f').onchange({init:1,target:{files:fs}})});
