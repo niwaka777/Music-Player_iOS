@@ -977,17 +977,30 @@ async function nx() {
 $('nx').onclick = nx;
 a.onended = () => rp === 2 ? (a.currentTime = 0, py()) : nx();
 
+let skg = 0;
 const fm = s => isNaN(s) ? '0:00' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 a.ontimeupdate = () => {
-  if (!a.duration) return;
+  if (!a.duration || skg) return;
   $('sk').value = (a.currentTime / a.duration) * 100;
   $('c').textContent = fm(a.currentTime);
   $('r').textContent = '-' + fm(a.duration - a.currentTime);
   svS();
 };
 a.onloadedmetadata = up;
+$('sk').onpointerdown = $('sk').ontouchstart = () => { skg = 1; };
 $('sk').oninput = () => {
-  if (a.duration) { a.currentTime = ($('sk').value / 100) * a.duration; up(); }
+  if (!a.duration) return;
+  const nt = ($('sk').value / 100) * a.duration;
+  $('c').textContent = fm(nt);
+  $('r').textContent = '-' + fm(a.duration - nt);
+};
+$('sk').onchange = $('sk').onpointerup = $('sk').ontouchend = () => {
+  if (a.duration && skg) {
+    a.currentTime = ($('sk').value / 100) * a.duration;
+    up();
+    svS();
+  }
+  skg = 0;
 };
 
 $('sh').onclick = () => { sh = !sh; $('sh').classList.toggle('on', sh); svS(); };
@@ -1229,11 +1242,20 @@ dbMeta().then(async s => {
     if (st.k) {
       const idx = tr.findIndex(x => x.k === st.k);
       if (idx >= 0) {
+        const savedCt = st.ct || 0;
         await ld(idx, 0);
-        a.addEventListener('loadedmetadata', function cb() {
-          a.currentTime = st.ct || 0;
-          a.removeEventListener('loadedmetadata', cb);
-        });
+        const restore = () => {
+          if (savedCt > 0 && a.duration >= savedCt) {
+            a.currentTime = savedCt;
+            $('sk').value = (savedCt / a.duration) * 100;
+            $('c').textContent = fm(savedCt);
+            $('r').textContent = '-' + fm(a.duration - savedCt);
+            up();
+          }
+        };
+        if (a.readyState >= 1) restore();
+        a.addEventListener('loadedmetadata', restore, { once: true });
+        a.addEventListener('canplay', restore, { once: true });
       }
     }
   } catch (e) {}
