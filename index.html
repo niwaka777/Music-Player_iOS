@@ -212,18 +212,26 @@ $('pv').onclick=async()=>{
   py();
 };
 $('nx').onclick=nx;
+const goNxtSync=()=>{
+  if(sh){
+    rec.push(nxt_i);
+    if(rec.length>tr.length/2)rec.shift();
+  }
+  const u=nxt_u;
+  nxt_u='';
+  ix=nxt_i;
+  const t=tr[ix];
+  a.src=u;
+  a.playbackRate=sp[si];
+  py();
+  shw(t);
+  rn();
+};
 a.onended=()=>{
   if(rp===2){
     a.currentTime=0;py();
   }else if(nxt_u){
-    ix=nxt_i;
-    const t=tr[ix];
-    a.src=nxt_u;
-    a.load();
-    a.playbackRate=sp[si];
-    py();
-    shw(t);
-    rn();
+    goNxtSync();
   }else{
     nx();
   }
@@ -231,20 +239,13 @@ a.onended=()=>{
 async function nx(){
   if(!tr.length)return;
   if(nxt_i!==-1){
-    if(sh){
-      rec.push(nxt_i);
-      if(rec.length>tr.length/2)rec.shift();
-    }
     if(nxt_u){
-      ix=nxt_i;
-      const t=tr[ix];
-      a.src=nxt_u;
-      a.load();
-      a.playbackRate=sp[si];
-      py();
-      shw(t);
-      rn();
+      goNxtSync();
     }else{
+      if(sh){
+        rec.push(nxt_i);
+        if(rec.length>tr.length/2)rec.shift();
+      }
       await ld(nxt_i,1);
     }
   }else{
@@ -252,7 +253,23 @@ async function nx(){
     a.currentTime=0;
   }
 }
-const fm=s=>isNaN(s)?'0:00':`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;a.ontimeupdate=()=>{if(!a.duration)return;$('sk').value=(a.currentTime/a.duration)*100;$('c').textContent=fm(a.currentTime);$('r').textContent='-'+fm(a.duration-a.currentTime);svS()};a.onloadedmetadata=up;$('sk').oninput=()=>{if(a.duration){a.currentTime=($('sk').value/100)*a.duration;up()}};
+const fm=s=>isNaN(s)?'0:00':
+  `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+a.ontimeupdate=()=>{
+  if(!a.duration)return;
+  if(a.duration-a.currentTime<0.35&&!a.paused){
+    if(rp===2){a.currentTime=0;py();return}
+    if(nxt_u){goNxtSync();return}
+  }
+  $('sk').value=(a.currentTime/a.duration)*100;
+  $('c').textContent=fm(a.currentTime);
+  $('r').textContent='-'+fm(a.duration-a.currentTime);
+  svS();
+};
+a.onloadedmetadata=up;
+$('sk').oninput=()=>{
+  if(a.duration){a.currentTime=($('sk').value/100)*a.duration;up()}
+};
 $('sh').onclick=()=>{sh=!sh;$('sh').classList.toggle('on',sh);upNxt();svS()};$('rp').onclick=()=>{rp=(rp+1)%3;const ic='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>';$('rp').innerHTML=ic+['','A','1'][rp];$('rp').classList.toggle('on',rp>0);upNxt();svS()};$('sp').onclick=()=>{si=(si+1)%sp.length;a.playbackRate=sp[si];$('sp').textContent=`${sp[si]}x`;$('sp').classList.toggle('on',sp[si]!==1);up()};
 if(ms){ms.setActionHandler('previoustrack',()=>$('pv').click());ms.setActionHandler('nexttrack',nx);try{ms.setActionHandler('seekbackward',null);ms.setActionHandler('seekforward',null);ms.setActionHandler('seekto',d=>{a.currentTime=d.seekTime;up()})}catch(e){}}
 const isApp=window.navigator.standalone||matchMedia('(display-mode:standalone)').matches;
