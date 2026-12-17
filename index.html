@@ -91,6 +91,25 @@ padding:4px 10px;font-size:11px">削除モード</button>
 </div>
 <ul class="ls" id="ls"></ul>
 </div>
+<div id="v4" style="display:none">
+<div style="display:flex;justify-content:space-between;
+align-items:center;margin-bottom:10px">
+<span style="font-size:15px;font-weight:700">Music-Player_iOS</span>
+<span style="background:#3a3a3c;padding:3px 9px;border-radius:12px;
+font-size:11px;font-weight:700">Ver 3.7</span>
+</div>
+<div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;
+margin-bottom:12px;font-size:12px;line-height:1.65;color:#d1d1d6">
+<div style="color:#fff;font-weight:700;margin-bottom:4px">■ 設計概要</div>
+既存アプリが使用できない環境下での動作を目的に設計・開発<br>
+完全オフライン動作・端末内完結型のPWA音楽プレーヤー
+</div>
+<div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;
+margin-bottom:12px;font-size:12px;line-height:1.65;color:#d1d1d6">
+<div style="color:#fff;font-weight:700;margin-bottom:4px">■ 使用PF/言語</div>
+PF：GitHub<br>
+言語：HTML5 / CSS3 / JavaScript
+</div>
 <div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;
 margin-bottom:12px;font-size:12px;line-height:1.65;color:#d1d1d6">
 <div style="color:#fff;font-weight:700;margin-bottom:6px">■ 実装機能</div>
@@ -109,13 +128,25 @@ margin-bottom:12px;font-size:12px;line-height:1.65;color:#d1d1d6">
 <div>・<b style="color:#fff">タグ読み込み</b>：
 曲ファイルからタイトル・アーティスト・アルバム・ジャケットを自動取得</div>
 </div>
-<div id="v3" style="display:none;padding-top:155px">
-<div style="position:fixed;top:0;left:50%;transform:translateX(-50%);
-width:100%;max-width:420px;background:rgba(28,28,30,0.85);
-backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:100;
-padding:calc(env(safe-area-inset-top) + 56px) 20px 8px;box-sizing:border-box;
-border-bottom:1px solid rgba(255,255,255,0.08)">
-<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;
+font-size:12px;line-height:1.65;color:#d1d1d6">
+<div style="color:#fff;font-weight:700;margin-bottom:6px">
+■ iOSの仕様と限界</div>
+<div style="margin-bottom:6px">
+<b style="color:#fff">1. 曲追加の手順（転送→受信）</b><br>
+PWAのファイル選択制限により、Chrome側で転送しPWA側で受信する方式を採用</div>
+<div style="margin-bottom:6px">
+<b style="color:#fff">2. バックグラウンド一時停止後の再開</b><br>
+ロック中や通知センター等で一時停止するとOS側で音声セッションが凍結され、
+再開が無反応になる（アプリ画面から再開すれば復帰）</div>
+<div style="margin-bottom:6px">
+<b style="color:#fff">3. コントロールセンターからの復帰</b><br>
+OS仕様によりジャケットタップ時に別のPWAが起動される場合がある</div>
+<div>
+<b style="color:#fff">4. 音量バー非搭載</b><br>
+WebKit仕様によりPWAからの端末音量制御が不可のため本体物理ボタンで調整</div>
+</div>
+</div>
 <span style="font-size:15px;font-weight:700">プレイリスト</span>
 <button class="add" id="npl" style="padding:5px 12px;font-size:12px">
 ＋ 新規作成</button>
