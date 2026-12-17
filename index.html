@@ -91,12 +91,23 @@ padding:4px 10px;font-size:11px">削除モード</button>
 </div>
 <ul class="ls" id="ls"></ul>
 </div>
-<div id="v4" style="display:none">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:15px;font-weight:700">Music-Player_iOS</span><span style="background:#fa2d48;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700">Ver 3.7</span></div>
-<div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:12px;line-height:1.65;color:#d1d1d6"><div style="color:#fff;font-weight:700;margin-bottom:4px">■ 設計概要</div>既存のアプリケーションが使用できない等の制約がある端末環境下において動作できるよう設計・開発<br>完全オフライン動作・端末内完結型のPWA音楽プレーヤー<br>既存のアプリケーションと遜色無く使用できるよう、WEB運用ではなく、PWA運用を採用</div>
-<div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:12px;line-height:1.65;color:#d1d1d6"><div style="color:#fff;font-weight:700;margin-bottom:4px">■ 使用PF/言語</div>PF：GitHub<br>言語：HTML5/CSS3/JavaScript</div>
-<div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:12px;line-height:1.65;color:#d1d1d6"><div style="color:#fff;font-weight:700;margin-bottom:6px">■ 実装機能</div><div style="margin-bottom:4px">・<b style="color:#fff">再生機能</b>：再生/停止、前曲/次曲、15秒戻し/送り、シークバー、倍速、シャッフル、リピート</div><div style="margin-bottom:4px">・<b style="color:#fff">ロック画面連携</b>：Media Session APIによるロック画面・コントロールセンターでの曲名表示と10秒早送り/巻き戻し/シーク操作</div><div style="margin-bottom:4px">・<b style="color:#fff">UI・演出</b>：ジャケット連動ぼかし背景、高画質サムネ生成、長文タイトルの自動横スクロール、<b style="color:#fa2d48">Next曲の先読み連動</b></div><div style="margin-bottom:4px">・<b style="color:#fff">ライブラリ</b>：50音順クイック、アーティスト別、アルバム別、最近追加順、リアルタイム検索、<b style="color:#fa2d48">位置記憶・固定ヘッダー</b></div><div style="margin-bottom:4px">・<b style="color:#fff">プレイリスト</b>：新規作成、名称変更、曲の追加/解除、ドラッグによる曲順・リスト並び替え、プレイリスト単位再生、<b style="color:#fa2d48">位置記憶・固定ヘッダー</b></div><div style="margin-bottom:4px">・<b style="color:#fff">データ管理・最適化</b>：IndexedDB、孤立データ自動削除＆容量表示、誤操作防止の削除モード＆DB全削除、前回再生位置・設定の自動復元</div><div>・<b style="color:#fff">タグ自力解析</b>：ファイルから曲名・アーティスト・アルバム・曲番・ジャケットを抽出</div></div>
-<div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.65;color:#d1d1d6"><div style="color:#fa2d48;font-weight:700;margin-bottom:6px">■ iOSの仕様と限界</div><div style="margin-bottom:6px"><b style="color:#fff">1. 曲追加の手順（転送→受信）</b><br>iOS PWAのファイル選択制限により、Chrome側で「追加→転送」PWA側で「受信」する方式で設計</div><div style="margin-bottom:6px"><b style="color:#fff">2. ロック画面での一時停止後の再開</b><br>PWAでは端末ロック中にホーム画面から一時停止するとOS仕様で音声セッションが凍結され、ロック画面からの再開が無反応になるOSバグ（※再生中の曲送り・シークは有効）</div><div style="margin-bottom:6px"><b style="color:#fff">3. コントロールセンターからの復帰</b><br>OSバグにより、コントロールセンターのジャケットタップ時に全く関係ない別のPWAが起動される</div><div><b style="color:#fff">4. 音量バー非搭載</b><br>一度追加したが、WebKit仕様によりPWAからの端末音量制御が不可のため、本体物理ボタン調整で妥協</div></div>
+<div style="background:#2c2c2e;border-radius:12px;padding:12px 14px;
+margin-bottom:12px;font-size:12px;line-height:1.65;color:#d1d1d6">
+<div style="color:#fff;font-weight:700;margin-bottom:6px">■ 実装機能</div>
+<div style="margin-bottom:4px">・<b style="color:#fff">再生</b>：
+再生/停止、曲送り/戻し、15秒スキップ、シーク、倍速、シャッフル、リピート</div>
+<div style="margin-bottom:4px">・<b style="color:#fff">連続再生</b>：
+バックグラウンド・ロック画面・通知センターでの自動連続再生</div>
+<div style="margin-bottom:4px">・<b style="color:#fff">ロック画面連携</b>：
+曲名やジャケットの表示、ロック画面からの曲操作</div>
+<div style="margin-bottom:4px">・<b style="color:#fff">ライブラリ</b>：
+50音順/アーティスト/アルバム/追加順の並び替え、検索、スクロール位置の記憶</div>
+<div style="margin-bottom:4px">・<b style="color:#fff">プレイリスト</b>：
+作成/名前変更、曲の追加/削除、並び替え、リスト再生、スクロール位置の記憶</div>
+<div style="margin-bottom:4px">・<b style="color:#fff">データ管理</b>：
+端末内保存、容量表示、個別/一括削除、前回の再生位置と設定の復元</div>
+<div>・<b style="color:#fff">タグ読み込み</b>：
+曲ファイルからタイトル・アーティスト・アルバム・ジャケットを自動取得</div>
 </div>
 <div id="v3" style="display:none;padding-top:155px">
 <div style="position:fixed;top:0;left:50%;transform:translateX(-50%);
