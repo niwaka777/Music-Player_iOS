@@ -74,7 +74,7 @@ border-bottom:1px solid rgba(255,255,255,0.08)">
 <input id="q" placeholder="曲名・アーティストを検索">
 <div class="sb" style="padding:4px;margin:0">
 <button id="tb1" class="on" style="flex:1">クイック</button>
-<button id="tb2" class="flex:1">ライブラリ</button>
+<button id="tb2" style="flex:1">ライブラリ</button>
 </div>
 </div>
 <ul class="ls" id="ls"></ul>
@@ -176,10 +176,9 @@ const go=v=>{
   $('nv4').classList.toggle('on',v===3);
   if($('t_head'))$('t_head').classList.toggle('hd_fixed',(v===1||v===2));
   if($('hb'))$('hb').style.display=(v===1||v===2)?'flex':'none';
-  const showDb=isApp&&v===1;
-  if($('dbi'))$('dbi').style.display=showDb?'block':'none';
-  if($('edm'))$('edm').style.display=showDb?'inline-block':'none';
-  if($('dca'))$('dca').style.display=(showDb&&ed)?'inline-block':'none';
+  if($('dbi'))$('dbi').style.display=v===1?'block':'none';
+  if($('edm'))$('edm').style.display=v===1?'inline-block':'none';
+  if($('dca'))$('dca').style.display=(v===1&&ed)?'inline-block':'none';
   if(v===2)rnP();
   window.scrollTo(0,0);
 };
