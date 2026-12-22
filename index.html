@@ -24,8 +24,8 @@ input[type=file]{position:absolute;inset:0;opacity:0;font-size:100px;cursor:poin
 input[type=range]{width:100%;accent-color:#fff}
 .tm{display:flex;justify-content:space-between;font-size:11px;color:#98989d;margin:4px 0 18px}
 .ct{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.b{background:none;border:none;color:#fff;font-weight:600;transition:transform .1s,color .1s}
-.b.tap{transform:scale(.84);color:#fa2d48}
+.b{background:none;border:none;color:#fff;font-weight:600;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s,background .08s}
+.b.tap{transition:none;transform:scale(.92);background:rgba(255,255,255,.14)}
 .s{color:#aeaeb2;font-size:13px}
 .sk{font-size:24px}
 .pl{font-size:40px}
@@ -429,6 +429,7 @@ $('nv3').onclick = () => {
 };
 $('nv4').onclick = () => go(3);
 $('tb1').onclick=()=>{tab=0;sa='';window.scrollTo(0,0);$('tb1').classList.add('on');$('tb2').classList.remove('on');rn()};$('tb2').onclick=()=>{tab=1;sa='';window.scrollTo(0,0);$('tb2').classList.add('on');$('tb1').classList.remove('on');rn()};
-document.querySelectorAll('.b').forEach(b=>b.addEventListener('touchstart',()=>{b.classList.add('tap');setTimeout(()=>b.classList.remove('tap'),150)},{passive:true}));go(0);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');</script>
+document.querySelectorAll('.b').forEach(b=>{b.addEventListener('touchstart',()=>b.classList.add('tap'),{passive:true});['touchend','touchcancel'].forEach(ev=>b.addEventListener(ev,()=>b.classList.remove('tap'),{passive:true}))});go(0);if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>
 </body>
 </html>
