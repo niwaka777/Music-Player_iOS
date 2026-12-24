@@ -50,7 +50,7 @@ html,body{overflow-x:hidden;width:100%}#dbi{font-size:11px;color:#8e8e93}img{-we
 .hd_fixed{position:fixed;top:0;left:50%;transform:translateX(-50%);
 width:100%;max-width:420px;z-index:150;box-sizing:border-box;
 padding:calc(env(safe-area-inset-top) + 16px) 20px 0}
-body.lock{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+html.lock,body.lock{overflow:hidden;height:100%;overscroll-behavior:none}
 </style>
 </head>
 <body>
@@ -175,7 +175,7 @@ const go=v=>{
   $('nv2').classList.toggle('on',v===1);
   $('nv3').classList.toggle('on',v===2);
   $('nv4').classList.toggle('on',v===3);
-  document.body.classList.toggle('lock',v===0);
+  document.documentElement.classList.toggle('lock',v===0);document.body.classList.toggle('lock',v===0);
   if($('t_head'))$('t_head').classList.toggle('hd_fixed',(v===1||v===2));
   if($('hb'))$('hb').style.display=(v===1||v===2)?'flex':'none';
   if($('dbi'))$('dbi').style.display=v===1?'block':'none';
